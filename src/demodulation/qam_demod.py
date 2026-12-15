@@ -4,7 +4,7 @@ demodulation/qam_demod.py
 M-QAM minimum-distance (hard-decision) detector.
 
 For each received symbol the nearest constellation point is found via
-exhaustive search over the pre-built symbol table (fast for M ≤ 256).
+a vectorised exhaustive search over the pre-built symbol table (fast for M ≤ 256).
 """
 
 import numpy as np
@@ -31,12 +31,16 @@ def qam_demod(rx: np.ndarray, M: int = 16) -> np.ndarray:
     bit_labels = list(mapping.keys())          # list of bit-tuples
     constellation = np.array(list(mapping.values()))  # complex array
 
-    k = int(np.log2(M))
-    bits_out = np.empty(rx.size * k, dtype=int)
+    labels = np.array(bit_labels, dtype=int)       # (M, k)
+    rx = np.asarray(rx).ravel()
 
-    for idx, r in enumerate(rx):
-        distances = np.abs(constellation - r) ** 2
-        nearest = int(np.argmin(distances))
-        bits_out[idx * k : (idx + 1) * k] = bit_labels[nearest]
+    # Squared distance from each received symbol to every constellation point,
+    # processed in blocks so the (N x M) matrix never gets too large.
+    nearest = np.empty(rx.size, dtype=int)
+    block = 20_000
+    for start in range(0, rx.size, block):
+        chunk = rx[start:start + block]
+        d2 = np.abs(chunk[:, None] - constellation[None, :]) ** 2
+        nearest[start:start + block] = np.argmin(d2, axis=1)
 
-    return bits_out
+    return labels[nearest].reshape(-1)

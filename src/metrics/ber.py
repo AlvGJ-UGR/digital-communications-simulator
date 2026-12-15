@@ -85,3 +85,33 @@ def ber_qam_theory(eb_n0_db: np.ndarray, M: int = 16) -> np.ndarray:
     arg = np.sqrt(3.0 * k * eb_n0 / (M - 1))
     coeff = (4.0 / k) * (1.0 - 1.0 / np.sqrt(M))
     return coeff * _q_function(arg)
+
+
+def ber_rayleigh_theory(eb_n0_db: np.ndarray, M: int = 2) -> np.ndarray:
+    """
+    Theoretical BER over a flat Rayleigh fading channel with perfect CSI
+    (coherent detection, Gray coding, Eb/N0 = average bit SNR).
+
+    Averaging Q(sqrt(c*g)) over g ~ Exponential(mean=g_bar) gives
+        E[Q(sqrt(c*g))] = 1/2 * (1 - sqrt(c*g_bar / (2 + c*g_bar)))
+
+    * BPSK (M=2)  : c = 2
+    * QPSK (M=4)  : c = 2           (same as BPSK per bit)
+    * square M-QAM: c = 3*log2(M)/(M-1), scaled by (4/log2 M)*(1 - 1/sqrt(M))
+
+    At high SNR the BER decays only as ~ 1/(4*g_bar) for BPSK, instead of the
+    exponential decay obtained in AWGN.
+
+    Parameters
+    ----------
+    eb_n0_db : array-like – Average Eb/N0 in dB.
+    M        : int         – Constellation order (2, 4, 16, 64, ...).
+    """
+    g_bar = 10.0 ** (np.asarray(eb_n0_db) / 10.0)
+    k = np.log2(M)
+    if M <= 4:
+        c, coeff = 2.0, 1.0
+    else:
+        c = 3.0 * k / (M - 1)
+        coeff = (4.0 / k) * (1.0 - 1.0 / np.sqrt(M))
+    return coeff * 0.5 * (1.0 - np.sqrt(c * g_bar / (2.0 + c * g_bar)))
