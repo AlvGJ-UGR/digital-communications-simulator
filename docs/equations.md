@@ -1,8 +1,6 @@
 # Hoja de referencia de ecuaciones
 
-Resumen de las fórmulas que usa el simulador. Para las explicaciones y el porqué de cada una, consulta [`theory.es.md`](theory.es.md).
-
-> 🇬🇧 Versión en inglés: [`equations.md`](equations.md).
+Resumen de las fórmulas que usa el simulador. Para las explicaciones y el porqué de cada una, consulta [`theory.md`](theory.md).
 
 **Notación:** `M` = tamaño de la constelación · `k = log₂M` = bits por símbolo · `γ̄` = Eb/N0 medio (en lineal) · `Es` = energía por símbolo · `Eb` = energía por bit · `N0` = densidad espectral de ruido.
 
