@@ -336,20 +336,6 @@ print(f"BER teórica : {ber_qam_theory(np.array([10.0]), M=16)[0]:.4e}")
 
 ---
 
-## 🤝 Contribuir
-
-Las contribuciones son bienvenidas. Algunas ideas:
-
-- **Canal Rayleigh más realista.** Desvanecimiento por bloques, efecto Doppler (modelo de Jakes), estimación de canal con pilotos y canal Rician.
-- **Turbo / LDPC.** Codificación de canal para ver la ganancia de codificación en las curvas.
-- **OFDM.** Extensión multiportadora con prefijo cíclico y FFT.
-- **Detección blanda.** Demoduladores con LLR para sistemas codificados.
-- **Diversidad.** Combinación MRC con varias ramas, para ver cómo se «endereza» la curva de Rayleigh.
-- **Panel interactivo con Streamlit.** Deslizador de SNR con BER y constelación en vivo.
-
-Por favor, abre un *issue* antes de enviar un *pull request* grande, para acordar el alcance. Consulta [`CONTRIBUTING.md`](CONTRIBUTING.md) para las normas de estilo.
-
----
 
 ## 📜 Licencia
 
@@ -357,10 +343,5 @@ Proyecto publicado bajo la **licencia MIT**. Puedes usarlo, modificarlo y distri
 
 ---
 
-## 📞 Contacto
-
-Para informar de errores o dudas técnicas, [abre un issue en GitHub](https://github.com/AlvGJ-UGR/digital-communications-simulator/issues).
-
----
 
 **⭐ Si te ha sido útil para estudiar, deja una estrella al repositorio.**
